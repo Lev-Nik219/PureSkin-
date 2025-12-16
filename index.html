@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PureSkin | Здоровая кожа - твое естественное сияние</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #f8e9e1;
+            --secondary-color: #e8b4b8;
+            --accent-color: #a49393;
+            --dark-color: #67595e;
+            --light-color: #f9f5f3;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Главный баннер */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #fef8f5 100%);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #7a6b70;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+
+
+transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Принципы ухода */
+        .principles {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #7a6b70;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .principle-card {
+            background-color: var(--light-color);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .principle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .principle-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--secondary-color);
+            font-size: 32px;
+        }
+
+        .principle-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        /* Продукты */
+        .products {
+            padding: 100px 0;
+            background-color: #fef9f7;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-content p {
+            color: #7a6b70;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d8c8c8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-icons {
+            display: flex;
+
+
+gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d8c8c8;
+            font-size: 14px;
+        }
+
+        /* Вторая страница */
+        .page-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #fef8f5 100%);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .page-content {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .content-block {
+            margin-bottom: 60px;
+        }
+
+        .content-block h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .content-block p {
+            margin-bottom: 20px;
+            color: #5d5155;
+        }
+
+        .content-block ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-block li {
+            margin-bottom: 10px;
+            color: #5d5155;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .tip-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* Адаптивность */
+        max-width: 992px {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        
+            .hero-content h1 {
+                font-size: 42px;
+            }
+        }
+
+        max-width: 768px {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+
+        max-width: 576px {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .principle-card, .product-card {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Пагинация между страницами */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 0;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            display: inline-flex;
+
+
+align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover {
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Первая страница -->
+    <div id="page1">
+        <!-- Шапка сайта -->
+        <header>
+            <div class="container header-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-spa"></i>
+                    PureSkin
+                </a>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links">
+                    <a href="#page1">Главная</a>
+                    <a href="#page2">О здоровой коже</a>
+                    <a href="#principles">Принципы ухода</a>
+                    <a href="#products">Рекомендуемые средства</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Главный баннер -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content fade-in">
+                    <h1>Здоровая кожа — <span>твое естественное сияние</span></h1>
+                    <p>Откройте секреты правильного ухода за кожей. Натуральные ингредиенты, научный подход и индивидуальные рекомендации для здоровья и красоты вашей кожи.</p>
+                    <a href="#page2" class="btn">Узнать больше</a>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Здоровая сияющая кожа">
+                </div>
+            </div>
+        </section>
+
+        <!-- Принципы ухода -->
+        <section id="principles" class="principles">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Три принципа здоровой кожи</h2>
+                    <p>Следуйте этим простым правилам для поддержания здоровья и красоты вашей кожи</p>
+                </div>
+                
+                <div class="principles-grid">
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Увлажнение</h3>
+                        <p>Достаточное увлажнение — основа здоровой кожи. Пейте воду и используйте увлажняющие средства, подходящие вашему типу кожи.</p>
+                    </div>
+                    
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Защита от солнца</h3>
+                        <p>Ежедневное использование SPF-защиты предотвращает фотостарение, пигментацию и снижает риск повреждений кожи.</p>
+                    </div>
+                    
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Правильное очищение</h3>
+                        <p>Мягкое очищение утром и вечером удаляет загрязнения, излишки кожного сала и подготавливает кожу к уходу.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Рекомендуемые средства -->
+        <section id="products" class="products">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Рекомендуемые средства</h2>
+                    <p>Натуральн
+
+
+
+
+ые и эффективные продукты для ежедневного ухода за кожей</p>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Увлажняющий крем">
+                        </div>
+                        <div class="product-content">
+                            <h3>Гиалуроновый крем</h3>
+                            <p>Интенсивное увлажнение на 24 часа. Подходит для всех типов кожи.</p>
+                            <div class="product-price">2 490 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Солнцезащитное средство">
+                        </div>
+                        <div class="product-content">
+                            <h3>SPF 50+ крем</h3>
+                            <p>Легкая текстура, не оставляет белых следов. Защита от UVA/UVB лучей.</p>
+                            <div class="product-price">1 850 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Очищающее средство">
+                        </div>
+                        <div class="product-content">
+                            <h3>Гель для умывания</h3>
+                            <p>Мягко очищает, не нарушая защитный барьер кожи. Содержит натуральные экстракты.</p>
+                            <div class="product-price">1 290 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Сыворотка">
+                        </div>
+                        <div class="product-content">
+                            <h3>Витаминная сыворотка</h3>
+                            <p>Антивозрастной уход с витаминами C и E. Осветляет и выравнивает тон кожи.</p>
+                            <div class="product-price">3 150 ₽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подвал -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-column">
+                        <h3>PureSkin</h3>
+                        <p>Мы помогаем обрести здоровую и сияющую кожу с помощью натуральных средств и научного подхода к уходу.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Навигация</h3>
+                        <ul class="footer-links">
+                            <li><a href="#page1">Главная</a></li>
+photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80
+images.unsplash.com
+
+
+<li><a href="#page2">О здоровой коже</a></li>
+                            <li><a href="#principles">Принципы ухода</a></li>
+                            <li><a href="#products">Рекомендуемые средства</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Контакты</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Кожная, 15</li>
+                            <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                            <li><i class="fas fa-envelope"></i> info@pureskin.ru</li>
+                            <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 PureSkin. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Пагинация -->
+        <div class="container">
+            <div class="pagination">
+                <span></span>
+                <a href="#page2" class="page-btn">Следующая страница <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Вторая страница -->
+    <div id="page2" style="display:none;">
+        <!-- Шапка сайта -->
+        <header>
+            <div class="container header-container">
+                <a href="#page1" class="logo">
+                    <i class="fas fa-spa"></i>
+                    PureSkin
+                </a>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links">
+                    <a href="#page1">Главная</a>
+                    <a href="#page2">О здоровой коже</a>
+                    <a href="#principles">Принципы ухода</a>
+                    <a href="#products">Рекомендуемые средства</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Заголовок страницы -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Все о здоровой коже</h1>
+                <p>Узнайте больше о правильном уходе, питании и привычках для сияющей кожи</p>
+            </div>
+        </section>
+
+        <!-- Контент страницы -->
+        <section class="page-content">
+            <div class="container">
+                <div class="content-block fade-in">
+                    <h2>Что такое здоровая кожа?</h2>
+                    <p>Здоровая кожа — это не просто отсутствие высыпаний и морщин. Это сбалансированное состояние, когда кожа выполняет свои основные функции: защиту, терморегуляцию, дыхание и выделение.</p>
+                    <p>Признаки здоровой кожи:</p>
+                    <ul>
+                        <li>Ровный тон и текстура</li>
+                        <li>Достаточный уровень увлажненности</li>
+                        <li>Отсутствие шелушений и раздражений</li>
+                        <li>Естественное сияние (не жирный блеск)</li>
+                        <li>Хорошая эластичность и упругость</li>
+                    </ul>
+                </div>
+                
+                <div class="content-block fade-in">
+                    <h2>Правильное питание для кожи</h2>
+                    <p>Красота кожи начинается изнутри. То, что мы едим, напрямую влияет на состояние кожных покровов. Вот ключевые элементы питания для здоровой кожи:</p>
+                    
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h3>Антиоксиданты</h3>
+                            <p>Витамины A, C, E и селен защищают кожу от свободных радикалов и замедляют процессы старения. Содержатся в ягодах, цитрусовых, орехах и зеленых овощах.</p>
+                        </div>
+                        
+                        <div class="tip-card">
+
+
+<h3>Омега-3 жирные кислоты</h3>
+                            <p>Уменьшают воспаления, поддерживают липидный барьер кожи. Источники: жирная рыба, льняное семя, грецкие орехи.</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <h3>Вода</h3>
+                            <p>Достаточное потребление воды (1,5-2 литра в день) обеспечивает увлажнение кожи изнутри, улучшает её текстуру и эластичность.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-block fade-in">
+                    <h2>Ежедневный уход: основные шаги</h2>
+                    <p>Правильный ежедневный уход состоит из нескольких важных этапов, которые следует выполнять утром и вечером:</p>
+                    
+                    <ol>
+                        <li><strong>Очищение</strong> — удаление загрязнений, излишков кожного сала и макияжа</li>
+                        <li><strong>Тонизирование</strong> — восстановление pH баланса кожи, подготовка к дальнейшему уходу</li>
+                        <li><strong>Специфический уход</strong> — сыворотки, концентраты, направленные на решение конкретных проблем</li>
+                        <li><strong>Увлажнение</strong> — нанесение крема для поддержания гидролипидного барьера</li>
+                        <li><strong>Защита</strong> (утром) — обязательное нанесение SPF-средства независимо от времени года</li>
+                    </ol>
+                </div>
+                
+                <div class="content-block fade-in">
+                    <h2>Распространенные мифы о здоровой коже</h2>
+                    
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h3>Миф 1: Жирная кожа не нуждается в увлажнении</h3>
+                            <p>Это заблуждение! Жирность и увлажненность — разные параметры. Жирная кожа также может быть обезвоженной и нуждается в правильном увлажнении.</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <h3>Миф 2: Дорогие средства всегда эффективнее</h3>
+                            <p>Цена не всегда определяет эффективность. Важнее состав и соответствие средства вашему типу кожи и её потребностям.</p>
+                        </div>
+                        
+                        <div class="tip-card">
+                            <h3>Миф 3: SPF нужен только летом</h3>
+                            <p>UV-лучи активны круглый год, даже в пасмурную погоду. Ежедневное использование SPF — лучшая профилактика старения кожи.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подвал -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-column">
+                        <h3>PureSkin</h3>
+                        <p>Мы помогаем обрести здоровую и сияющую кожу с помощью натуральных средств и научного подхода к уходу.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Навигация</h3>
+                        <ul class="footer-links">
+                            <li><a href="#page1">Главная</a></li>
+                            <li><a href="#page2">О здоровой коже</a></li>
+                            <li><a href="#principles">Принципы ухода</a></li>
+                            <li><a href="#products">Рекомендуемые средства</a></li>
+
+
+</ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Контакты</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Кожная, 15</li>
+                            <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                            <li><i class="fas fa-envelope"></i> info@pureskin.ru</li>
+                            <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 PureSkin. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Пагинация -->
+        <div class="container">
+            <div class="pagination">
+                <a href="#page1" class="page-btn"><i class="fas fa-arrow-left"></i> Предыдущая страница</a>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Навигация между страницами
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#page1' || targetId === '#page2') {
+                    e.preventDefault();
+                    
+                    // Скрываем все страницы
+                    document.querySelectorAll('div[id^="page"]').forEach(page => {
+                        page.style.display = 'none';
+                    });
+                    
+                    // Показываем целевую страницу
+                    document.querySelector(targetId).style.display = 'block';
+                    
+                    // Прокручиваем к верху страницы
+                    window.scrollTo(0, 0);
+                }
+            });
+        });
+        
+        // Мобильное меню
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+        
+        // Анимация появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за элементами с задержкой для эффекта каскада
+        document.querySelectorAll('.principle-card, .product-card, .content-block').forEach((el, index) => {
+            el.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+        
+        // Инициализация: показываем первую страницу
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('page1').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
+```
+
+Особенности сайта:
+
+1. Двухстраничная структура:
+   · Первая страница: главная с ключевой информацией и продуктами
+   · Вторая страница: подробная информация о здоровой коже
+2. Современный дизайн:
+   · Нежная цветовая палитра, соответствующая теме
+   · Адаптивная верстка для всех устройств
+   · Плавные анимации и переходы
+3. Интерактивные элементы:
+   · Навигация между страницами
+   · Анимация появления элементов при прокрутке
+   · Интерактивные карточки с эффектами при наведении
+4. Полезный контент:
+   · Три принципа здоровой кожи
+   · Рекомендации по уходу
+   · Информация о правильном питании
+   · Разоблачение мифов о здоровье кожи
+5. Полностью готовый код:
+   · Все стили и скрипты включены
+
+
+в один HTML-файл
+   · Используются бесплатные изображения с Unsplash
+   · Иконки Font Awesome для визуального оформления
+
+Просто скопируйте код в HTML-файл и откройте его в браузере - сайт готов к использованию!
